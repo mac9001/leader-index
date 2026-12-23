@@ -1,0 +1,50 @@
+import type { SilhouetteType } from '../types';
+
+interface Props {
+  type: SilhouetteType;
+  className?: string;
+}
+
+const PATHS: Record<SilhouetteType, string> = {
+  crown:
+    'M10 46L14 22L24 32L32 16L40 32L50 22L54 46H10ZM12 52H52',
+  sword:
+    'M32 6L37 15V38H27V15L32 6ZM18 38H46M29 38V50H35V38M26 50H38V56H26V50Z',
+  atom:
+    'M32 32m-4 0a4 4 0 1 0 8 0a4 4 0 1 0 -8 0M32 12c9 0 14 9 14 20s-5 20-14 20-14-9-14-20 5-20 14-20ZM14 22c4-8 14-10 24-4s16 14 12 22-14 10-24 4-16-14-12-22ZM14 42c-4-8 2-16 12-22s20-4 24 4-2 16-12 22-20 4-24-4Z',
+  scroll:
+    'M18 14H48a4 4 0 0 1 0 8H18a4 4 0 0 1 0-8ZM18 22V48a4 4 0 0 0 4 4H46a4 4 0 0 0 4-4V22M26 30H42M26 38H42M26 45H36',
+  flame:
+    'M32 8C34 18 44 24 44 36C44 45 38.5 52 32 52C25.5 52 20 45 20 36C20 29 24 23 26 19C27 24 30 26 30 26C28 20 30 13 32 8ZM32 33C35 37 36 40 36 43C36 46 34 48 32 48C30 48 28 46 28 43C28 40 29 37 32 33Z',
+  quill:
+    'M50 10C36 12 24 24 20 42L14 54L26 48C42 44 50 30 50 10ZM20 42L38 24M14 54L22 46',
+  lyre:
+    'M18 14C14 26 16 40 24 46H40C48 40 50 26 46 14M20 18H44M26 18V46M32 18V46M38 18V46M20 52H44',
+  compass:
+    'M32 10a22 22 0 1 0 0 44a22 22 0 1 0 0-44ZM32 18L38 32L32 46L26 32L32 18ZM26 32H38',
+  laurel:
+    'M26 52C14 44 12 28 22 14M38 52C50 44 52 28 42 14M18 38L12 36M16 28L10 25M20 20L15 15M46 38L52 36M48 28L54 25M44 20L49 15M24 54H40',
+  scales:
+    'M32 12V52M14 22H50M22 52H42M14 22L8 38H20L14 22ZM50 22L44 38H56L50 22Z',
+  column:
+    'M12 16H52V22H12V16ZM16 22V48M26 22V48M38 22V48M48 22V48M10 48H54V54H10V48ZM12 16L32 8L52 16',
+  globe:
+    'M32 10a22 22 0 1 0 0 44a22 22 0 1 0 0-44ZM10 32H54M14 21H50M14 43H50M32 10C22 18 22 46 32 54M32 10C42 18 42 46 32 54',
+};
+
+export function SilhouetteIcon({ type, className = '' }: Props) {
+  return (
+    <svg
+      viewBox="0 0 64 64"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2.3"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      className={className}
+      aria-hidden="true"
+    >
+      <path d={PATHS[type]} />
+    </svg>
+  );
+}

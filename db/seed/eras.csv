@@ -1,0 +1,7 @@
+id,name,start_year,end_year,sort_order,description
+ancient,Ancient World,,-500,1,"Bronze Age and early Iron Age rulers, lawgivers, architects, and sages prior to 500 BCE."
+classical,Classical Antiquity,-500,500,2,"Greco-Roman, Persian, Mauryan, Han, Gupta, and late antique empires and schools (500 BCE – 500 CE)."
+medieval,Medieval & Post-Classical,500,1450,3,"Byzantine, Islamic Golden Age, Tang–Ming, medieval European, African, and Andean civilizations (500 – 1450 CE)."
+early-modern,Renaissance & Early Modern,1450,1789,4,"Renaissance humanism, Scientific Revolution, Age of Discovery, Mughal, Ottoman, and Edo eras (1450 – 1789 CE)."
+nineteenth-century,Age of Revolutions & Industry,1789,1914,5,"Constitutional revolutions, industrialization, abolitionism, nation-building, and classical science (1789 – 1914 CE)."
+twentieth-century,Twentieth Century Historical,1914,2022,6,"Deceased figures of the world wars, decolonization, civil rights, spaceflight, and modern science (1914 – 2022 CE)."

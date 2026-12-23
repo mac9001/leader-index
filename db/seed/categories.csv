@@ -1,0 +1,9 @@
+id,name,sort_order,description,silhouette_type
+rulers-statesmen,"Monarchs, Emperors & Statesmen",1,"Heads of state, sovereigns, prime ministers, presidents, and lawgivers who shaped polities.",crown
+military-conquerors,Military Commanders & Strategists,2,"Generals, admirals, conquerors, and strategists who altered warfare and borders.",sword
+scientists-inventors,"Scientists, Mathematicians & Inventors",3,"Natural philosophers, researchers, physicians, engineers, and computing pioneers.",atom
+philosophers-thinkers,"Philosophers, Economists & Political Thinkers",4,"Moral philosophers, theorists, jurists, economists, and psychologists whose ideas endure.",scroll
+religious-spiritual,"Religious Founders, Reformers & Theologians",5,"Founders, prophets, reformers, mystics, and scholars of major historical traditions.",flame
+writers-scholars,"Writers, Poets & Historians",6,"Novelists, dramatists, epic poets, chroniclers, and historians of world literature.",quill
+artists-composers,"Visual Artists, Architects & Composers",7,"Painters, sculptors, master builders, composers, and pioneering historical musicians.",lyre
+explorers-reformers,"Explorers, Abolitionists & Social Reformers",8,"Navigators, polar and space pioneers, abolitionists, suffragists, and civil-rights leaders.",compass

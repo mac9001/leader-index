@@ -1,0 +1,127 @@
+id,name,iso2,region_id
+fr,France,FR,western-europe
+it,Italy,IT,western-europe
+gb,United Kingdom,GB,western-europe
+es,Spain,ES,western-europe
+de,Germany,DE,western-europe
+gr,Greece,GR,western-europe
+pt,Portugal,PT,western-europe
+nl,Netherlands,NL,western-europe
+be,Belgium,BE,western-europe
+ch,Switzerland,CH,western-europe
+at,Austria,AT,western-europe
+ie,Ireland,IE,western-europe
+se,Sweden,SE,western-europe
+no,Norway,NO,western-europe
+dk,Denmark,DK,western-europe
+is,Iceland,IS,western-europe
+fi,Finland,FI,western-europe
+va,Vatican City,VA,western-europe
+mc,Monaco,MC,western-europe
+mt,Malta,MT,western-europe
+lu,Luxembourg,LU,western-europe
+ru,Russia,RU,eastern-europe
+pl,Poland,PL,eastern-europe
+cz,Czechia,CZ,eastern-europe
+hu,Hungary,HU,eastern-europe
+ro,Romania,RO,eastern-europe
+hr,Croatia,HR,eastern-europe
+ua,Ukraine,UA,eastern-europe
+by,Belarus,BY,eastern-europe
+bg,Bulgaria,BG,eastern-europe
+rs,Serbia,RS,eastern-europe
+sk,Slovakia,SK,eastern-europe
+si,Slovenia,SI,eastern-europe
+ba,Bosnia and Herzegovina,BA,eastern-europe
+al,Albania,AL,eastern-europe
+mk,North Macedonia,MK,eastern-europe
+ee,Estonia,EE,eastern-europe
+lv,Latvia,LV,eastern-europe
+lt,Lithuania,LT,eastern-europe
+ge,Georgia,GE,eastern-europe
+am,Armenia,AM,eastern-europe
+az,Azerbaijan,AZ,eastern-europe
+us,United States,US,north-america
+ca,Canada,CA,north-america
+mx,Mexico,MX,north-america
+cu,Cuba,CU,north-america
+ht,Haiti,HT,north-america
+gt,Guatemala,GT,north-america
+pa,Panama,PA,north-america
+cr,Costa Rica,CR,north-america
+ni,Nicaragua,NI,north-america
+do,Dominican Republic,DO,north-america
+hn,Honduras,HN,north-america
+jm,Jamaica,JM,north-america
+pr,Puerto Rico,PR,north-america
+lc,Saint Lucia,LC,north-america
+pe,Peru,PE,south-america
+br,Brazil,BR,south-america
+ar,Argentina,AR,south-america
+cl,Chile,CL,south-america
+co,Colombia,CO,south-america
+ec,Ecuador,EC,south-america
+bo,Bolivia,BO,south-america
+ve,Venezuela,VE,south-america
+uy,Uruguay,UY,south-america
+py,Paraguay,PY,south-america
+eg,Egypt,EG,mena
+tr,Turkey,TR,mena
+jo,Jordan,JO,mena
+ma,Morocco,MA,mena
+ae,United Arab Emirates,AE,mena
+sa,Saudi Arabia,SA,mena
+ir,Iran,IR,mena
+il,Israel,IL,mena
+ps,Palestine,PS,mena
+lb,Lebanon,LB,mena
+iq,Iraq,IQ,mena
+sy,Syria,SY,mena
+ye,Yemen,YE,mena
+tn,Tunisia,TN,mena
+dz,Algeria,DZ,mena
+ly,Libya,LY,mena
+om,Oman,OM,mena
+qa,Qatar,QA,mena
+uz,Uzbekistan,UZ,mena
+af,Afghanistan,AF,mena
+kz,Kazakhstan,KZ,mena
+cy,Cyprus,CY,mena
+za,South Africa,ZA,sub-saharan-africa
+et,Ethiopia,ET,sub-saharan-africa
+ke,Kenya,KE,sub-saharan-africa
+tz,Tanzania,TZ,sub-saharan-africa
+zw,Zimbabwe,ZW,sub-saharan-africa
+zm,Zambia,ZM,sub-saharan-africa
+ml,Mali,ML,sub-saharan-africa
+sn,Senegal,SN,sub-saharan-africa
+gh,Ghana,GH,sub-saharan-africa
+ng,Nigeria,NG,sub-saharan-africa
+cd,DR Congo,CD,sub-saharan-africa
+ao,Angola,AO,sub-saharan-africa
+gn,Guinea,GN,sub-saharan-africa
+sd,Sudan,SD,sub-saharan-africa
+rw,Rwanda,RW,sub-saharan-africa
+ug,Uganda,UG,sub-saharan-africa
+in,India,IN,south-asia
+np,Nepal,NP,south-asia
+lk,Sri Lanka,LK,south-asia
+pk,Pakistan,PK,south-asia
+bd,Bangladesh,BD,south-asia
+cn,China,CN,east-asia
+jp,Japan,JP,east-asia
+kr,South Korea,KR,east-asia
+tw,Taiwan,TW,east-asia
+mn,Mongolia,MN,east-asia
+kp,North Korea,KP,east-asia
+th,Thailand,TH,southeast-asia
+kh,Cambodia,KH,southeast-asia
+vn,Vietnam,VN,southeast-asia
+id,Indonesia,ID,southeast-asia
+my,Malaysia,MY,southeast-asia
+sg,Singapore,SG,southeast-asia
+mm,Myanmar,MM,southeast-asia
+ph,Philippines,PH,southeast-asia
+au,Australia,AU,oceania
+nz,New Zealand,NZ,oceania
+to,Tonga,TO,oceania

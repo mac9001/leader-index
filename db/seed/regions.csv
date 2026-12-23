@@ -1,0 +1,11 @@
+id,name,sort_order,description
+western-europe,Western & Southern Europe,1,"France, Italy, Spain, Britain, Germany, Greece, Iberia, Benelux, Alpine, and Nordic history."
+eastern-europe,Eastern Europe & Caucasus,2,"Central-Eastern Europe, Balkans, Baltics, Russia, Ukraine, and the Caucasus."
+north-america,North America,3,"United States, Canada, Mexico, Central America, and the Caribbean."
+south-america,South America,4,"Andean, colonial, independence-era, and modern Latin American history."
+mena,Middle East & North Africa,5,"Egypt, Mesopotamia, Levant, Persia, Anatolia, Arabia, and the Maghreb."
+sub-saharan-africa,Sub-Saharan Africa,6,"Horn of Africa, Sahel empires, Southern, West, Central, and East African leaders."
+south-asia,South Asia,7,"Subcontinental empires, classical philosophy, literature, science, and independence movements."
+east-asia,East Asia,8,"China, Japan, Korea, Mongolia, and Taiwan across imperial and modern history."
+southeast-asia,Southeast Asia,9,"Khmer, Javanese, Vietnamese, Thai, Burmese, Filipino, and Malay world figures."
+oceania,Oceania,10,"Australia, New Zealand, and Pacific historical figures."
