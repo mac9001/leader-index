@@ -7,6 +7,7 @@ const ROOT = process.cwd();
 const DIST = path.join(ROOT, 'dist');
 const SSR_OUT = path.join(ROOT, 'dist-ssr');
 const SITE_URL = process.env.SITE_URL || 'https://leaderindex.fun';
+const LANDMARK_SITE_URL = (process.env.VITE_LANDMARK_SITE_URL || 'https://landmark-index.mac9001.workers.dev').replace(/\/$/, '');
 const GTM_ID = process.env.GTM_ID || '';
 const GA_ID = process.env.GA_ID || '';
 const ADSENSE_CLIENT = process.env.ADSENSE_CLIENT || '';
@@ -106,6 +107,11 @@ const routes = [
     description: 'Stylized steampunk and retro-futurist tribute illustrations reimagining cleared historical figures from Leader Index.',
   },
   {
+    path: '/connections/',
+    title: 'Historical Leaders & World Landmarks — Leader Index',
+    description: 'Explore verified connections between historical world figures and the monuments, tombs, and landmarks they built or inspired in Landmark Index.',
+  },
+  {
     path: '/about/',
     title: 'About Leader Index — Sources, Cutoff Policy & Method',
     description: 'How Leader Index selects and ranks 1,000 strictly deceased historical world figures, its cultural sensitivity policy, and open-data methodology.',
@@ -167,33 +173,127 @@ for (const c of data.countries) {
   });
 }
 
+const categoriesMap = new Map(data.categories.map((c) => [c.id, c]));
+const erasMap = new Map(data.eras.map((e) => [e.id, e]));
+
+function formatIsoYear(year) {
+  if (typeof year !== 'number' || !Number.isFinite(year) || year <= 0) return undefined;
+  return String(Math.trunc(year)).padStart(4, '0');
+}
+
 for (const l of data.leaders) {
-  const showImage = l.has_image && l.cultural_status !== 'text-only';
+  const showImage = Boolean(l.has_image && l.cultural_status !== 'text-only');
+  const cat = categoriesMap.get(l.category_id);
+  const era = erasMap.get(l.era_id);
+  const landmarks = l.landmarks || [];
+  const imageUrl = showImage ? `${MEDIA_URL || SITE_URL}/images/leaders/${l.id}.jpg` : undefined;
+  const faqEntities = [
+    {
+      '@type': 'Question',
+      name: `When did ${l.name} live?`,
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: `${l.name} lived ${l.years_display} (${l.lifespan_years} yrs), active primarily during ${l.active_period}.`,
+      },
+    },
+    {
+      '@type': 'Question',
+      name: `Where was ${l.name} born?`,
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: `${l.name} was born in ${l.birth_place} (modern-day ${l.country_name}), associated with ${l.polity}.`,
+      },
+    },
+    {
+      '@type': 'Question',
+      name: `What is ${l.name} best known for?`,
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: `${l.title_role}. ${l.notable_works ? `Notable works and achievements include: ${l.notable_works}.` : l.summary}`,
+      },
+    },
+    {
+      '@type': 'Question',
+      name: `What historical era and field does ${l.name} belong to?`,
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: `${l.name} is classified in the ${era?.name ?? l.era_id} era under ${cat?.name ?? l.category_id}, with an archive impact score of ${Number(l.influence_score).toFixed(1)} / 100.`,
+      },
+    },
+  ];
+  if (landmarks.length > 0) {
+    faqEntities.push({
+      '@type': 'Question',
+      name: `Which world landmarks are connected to ${l.name}?`,
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: `${l.name} is linked to ${landmarks.map((lm) => `${lm.name} (${lm.city}, ${lm.country})`).join(', ')} in Landmark Index.`,
+      },
+    });
+  }
+
+  const breadcrumbItems = [
+    { '@type': 'ListItem', position: 1, name: 'Leader Index', item: `${SITE_URL}/` },
+  ];
+  if (cat) {
+    breadcrumbItems.push({ '@type': 'ListItem', position: 2, name: cat.name, item: `${SITE_URL}/categories/${cat.id}/` });
+  }
+  breadcrumbItems.push({
+    '@type': 'ListItem',
+    position: breadcrumbItems.length + 1,
+    name: l.country_name,
+    item: `${SITE_URL}/countries/${l.country_id}/`,
+  });
+  breadcrumbItems.push({
+    '@type': 'ListItem',
+    position: breadcrumbItems.length + 1,
+    name: l.name,
+    item: `${SITE_URL}/leaders/${l.id}/`,
+  });
+
+  const description = `${l.name} (${l.years_display}), ${l.title_role}. ${l.summary}`.slice(0, 160);
+  const personLd = {
+    '@type': 'Person',
+    name: l.name,
+    jobTitle: l.title_role,
+    description: l.summary,
+    url: `${SITE_URL}/leaders/${l.id}/`,
+    birthPlace: l.birth_place,
+    nationality: l.country_name,
+    birthDate: formatIsoYear(l.birth_year),
+    deathDate: formatIsoYear(l.death_year),
+    knowsAbout: cat ? cat.name : undefined,
+    sameAs: l.wikipedia_slug ? [`https://en.wikipedia.org/wiki/${l.wikipedia_slug}`] : undefined,
+    subjectOf:
+      landmarks.length > 0
+        ? landmarks.map((lm) => ({
+            '@type': 'TouristAttraction',
+            name: lm.name,
+            url: `${LANDMARK_SITE_URL}/landmarks/${lm.landmarkId}/`,
+          }))
+        : undefined,
+  };
+  if (imageUrl) {
+    personLd.image = imageUrl;
+  }
+
   routes.push({
     path: `/leaders/${l.id}/`,
-    title: `${l.name} (${l.years_display}) — Leader Index`,
-    description: l.summary,
+    title: `${l.name} (${l.years_display}) — Biography, Timeline & Legacy | Leader Index`,
+    description,
     extra: {
-      image: showImage ? `${MEDIA_URL || SITE_URL}/images/leaders/${l.id}.jpg` : undefined,
+      image: imageUrl,
       jsonLd: {
         '@context': 'https://schema.org',
         '@graph': [
+          personLd,
           {
-            '@type': 'Person',
-            name: l.name,
-            jobTitle: l.title_role,
-            description: l.summary,
-            url: `${SITE_URL}/leaders/${l.id}/`,
-            birthPlace: l.birth_place,
-            nationality: l.country_name,
-            sameAs: l.wikipedia_slug ? [`https://en.wikipedia.org/wiki/${l.wikipedia_slug}`] : undefined,
+            '@type': 'FAQPage',
+            mainEntity: faqEntities,
           },
           {
             '@type': 'BreadcrumbList',
-            itemListElement: [
-              { '@type': 'ListItem', position: 1, name: 'Leader Index', item: `${SITE_URL}/` },
-              { '@type': 'ListItem', position: 2, name: l.name, item: `${SITE_URL}/leaders/${l.id}/` },
-            ],
+            itemListElement: breadcrumbItems,
           },
         ],
       },

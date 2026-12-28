@@ -4,13 +4,18 @@ import { SilhouetteIcon } from '../components/SilhouetteIcon';
 import { TimelineComparer } from '../components/TimelineComparer';
 import { WorldMap } from '../components/WorldMap';
 import {
+  buildLeaderFaqs,
   categoriesMap,
   computeLifespanOverlap,
   dataset,
   erasMap,
+  formatLandmarkRelationLabel,
   formatLifespan,
+  getLandmarkPhotoUrl,
+  getLandmarkProfileUrl,
   getLeaderImageUrl,
   getLeaderRetroArtUrl,
+  getLeaderStandings,
   leadersMap,
   regionsMap,
   tagsMap,
@@ -50,6 +55,15 @@ export function LeaderDetailPage() {
     .sort((a, b) => a.rank - b.rank)
     .slice(0, 4)
     .map((other) => other.id);
+
+  const standings = getLeaderStandings(leader);
+  const faqs = buildLeaderFaqs(leader);
+  const linkedLandmarks = leader.landmarks ?? [];
+
+  const relatedIds = new Set([leader.id, ...relatedFigures.map((r) => r.item.id)]);
+  const countryPeers = dataset.leaders
+    .filter((other) => other.country_id === leader.country_id && !relatedIds.has(other.id))
+    .slice(0, 6);
 
   const timelineSeed = [leader.id, ...overlappingPeers];
 
@@ -164,6 +178,125 @@ export function LeaderDetailPage() {
         </div>
       </article>
 
+      <section className="section-block" aria-labelledby="standings-heading">
+        <h2 id="standings-heading">Historical Standings &amp; Quick Facts</h2>
+        <div className="standings-grid">
+          <div className="standing-tile">
+            <span>Global Rank</span>
+            <strong>#{leader.rank}</strong>
+            <small>of {dataset.counts.leaders.toLocaleString()} figures</small>
+          </div>
+          <Link to={`/countries/${leader.country_id}/`} className="standing-tile">
+            <span>{leader.country_name}</span>
+            <strong>#{standings.countryRank}</strong>
+            <small>of {standings.countryTotal} in country</small>
+          </Link>
+          {region && (
+            <Link to={`/regions/${region.id}/`} className="standing-tile">
+              <span>{region.name}</span>
+              <strong>#{standings.regionRank}</strong>
+              <small>of {standings.regionTotal} in region</small>
+            </Link>
+          )}
+          {category && (
+            <Link to={`/categories/${category.id}/`} className="standing-tile">
+              <span>{category.name.split(',')[0]}</span>
+              <strong>#{standings.categoryRank}</strong>
+              <small>of {standings.categoryTotal} in domain</small>
+            </Link>
+          )}
+          {era && (
+            <Link to={`/eras/${era.id}/`} className="standing-tile">
+              <span>{era.name}</span>
+              <strong>#{standings.eraRank}</strong>
+              <small>of {standings.eraTotal} in era</small>
+            </Link>
+          )}
+          <div className="standing-tile">
+            <span>Lifespan vs Era Avg</span>
+            <strong>{leader.lifespan_years} yrs</strong>
+            <small>era avg {standings.eraAvgLifespan} yrs</small>
+          </div>
+        </div>
+      </section>
+
+      <section className="section-block editorial-card" aria-labelledby="about-leader-heading">
+        <h2 id="about-leader-heading">Historical Context: {leader.name}</h2>
+        <p>
+          <strong>{leader.name}</strong> ({leader.years_display}) was a{' '}
+          {leader.title_role.toLowerCase()} associated with {leader.polity} and born in{' '}
+          {leader.birth_place} (modern-day{' '}
+          <Link to={`/countries/${leader.country_id}/`}>{leader.country_name}</Link>). Ranked{' '}
+          <strong>#{leader.rank} globally</strong> with an impact score of{' '}
+          <strong>{leader.influence_score.toFixed(1)} / 100</strong>, {leader.name} stands{' '}
+          <strong>#{standings.countryRank}</strong> among {standings.countryTotal} figures from{' '}
+          {leader.country_name}
+          {era ? (
+            <>
+              {' '}
+              and <strong>#{standings.eraRank}</strong> in the{' '}
+              <Link to={`/eras/${era.id}/`}>{era.name}</Link> era
+            </>
+          ) : null}
+          .
+        </p>
+        <p>
+          {leader.summary} Active primarily during <strong>{leader.active_period}</strong>,{' '}
+          {leader.name} lived {formatLifespan(leader.lifespan_years)} (compared to an average of{' '}
+          {standings.eraAvgLifespan} years among {standings.eraTotal} indexed contemporaries from
+          the same era).
+        </p>
+        <p>
+          <strong>Lasting Legacy:</strong> {leader.legacy}
+          {leader.notable_works ? ` Notable works and achievements include: ${leader.notable_works}.` : ''}
+        </p>
+      </section>
+
+      {linkedLandmarks.length > 0 && (
+        <section className="section-block" aria-labelledby="connected-landmarks-heading">
+          <div className="cross-section-head">
+            <div>
+              <span className="domain-pill">Cross-Index &middot; Landmark Index</span>
+              <h2 id="connected-landmarks-heading">World Landmarks Connected to {leader.name}</h2>
+            </div>
+            <Link to="/connections/" className="btn-secondary">
+              View All Connections &rarr;
+            </Link>
+          </div>
+          <div className="cross-grid">
+            {linkedLandmarks.map((link) => (
+              <article key={link.landmarkId} className="cross-card">
+                {link.hasImage && (
+                  <a href={getLandmarkProfileUrl(link.landmarkId)} target="_blank" rel="noreferrer">
+                    <img
+                      src={getLandmarkPhotoUrl(link.landmarkId)}
+                      alt={`${link.name} in ${link.city}, ${link.country}`}
+                      width={640}
+                      height={360}
+                      loading="lazy"
+                      className="cross-thumb"
+                    />
+                  </a>
+                )}
+                <div className="cross-card-body">
+                  <span className="domain-pill">{formatLandmarkRelationLabel(link.relationType)}</span>
+                  <h3>
+                    <a href={getLandmarkProfileUrl(link.landmarkId)} target="_blank" rel="noreferrer">
+                      {link.name} &nearr;
+                    </a>
+                  </h3>
+                  <p className="cross-link-line">
+                    #{link.rank} in Landmark Index &middot; {link.city}, {link.country} &middot;{' '}
+                    {link.yearDisplay}
+                  </p>
+                  <p className="muted cross-note">{link.note}</p>
+                </div>
+              </article>
+            ))}
+          </div>
+        </section>
+      )}
+
       <section className="section-block" aria-labelledby="origin-map-heading">
         <h2 id="origin-map-heading">Birthplace Coordinates</h2>
         <p className="muted">
@@ -216,6 +349,33 @@ export function LeaderDetailPage() {
           </div>
         </section>
       )}
+      {countryPeers.length > 0 && (
+        <section className="section-block" aria-labelledby="country-peers-heading">
+          <div className="cross-section-head">
+            <h2 id="country-peers-heading">More Figures from {leader.country_name}</h2>
+            <Link to={`/countries/${leader.country_id}/`} className="btn-secondary">
+              View All {standings.countryTotal} &rarr;
+            </Link>
+          </div>
+          <div className="leader-grid">
+            {countryPeers.map((item) => (
+              <LeaderCard key={item.id} leader={item} />
+            ))}
+          </div>
+        </section>
+      )}
+
+      <section className="section-block" aria-labelledby="faq-heading">
+        <h2 id="faq-heading">Frequently Asked Questions about {leader.name}</h2>
+        <div className="faq-list">
+          {faqs.map((faq) => (
+            <details key={faq.q} className="faq-item" open>
+              <summary>{faq.q}</summary>
+              <p>{faq.a}</p>
+            </details>
+          ))}
+        </div>
+      </section>
     </div>
   );
 }

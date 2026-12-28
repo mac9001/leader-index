@@ -1090,6 +1090,175 @@
     border: 1px dashed var(--border-subtle);
     text-align: center;
   }
+
+  /* Expanded Detail Sections, Rankings, Cross-Index & FAQ */
+  .standings-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+    gap: 0.85rem;
+  }
+
+  .standing-tile {
+    display: grid;
+    gap: 0.15rem;
+    padding: 0.95rem 1.05rem;
+    border-radius: var(--radius-md);
+    background: var(--surface-card);
+    border: 1px solid var(--border-subtle);
+    color: inherit;
+    text-decoration: none;
+  }
+
+  a.standing-tile:hover {
+    border-color: var(--accent-bright);
+    text-decoration: none;
+  }
+
+  .standing-tile span {
+    font-size: 0.78rem;
+    color: var(--text-muted);
+  }
+
+  .standing-tile strong {
+    font-family: var(--font-mono);
+    font-size: 1.45rem;
+    color: var(--accent-bright);
+  }
+
+  .standing-tile small {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+  }
+
+  .editorial-card {
+    padding: 1.5rem 1.75rem;
+    border-radius: var(--radius-lg);
+    background: var(--surface-card);
+    border: 1px solid var(--border-subtle);
+  }
+
+  .editorial-card p {
+    max-inline-size: 78ch;
+    line-height: 1.7;
+    margin: 0;
+  }
+
+  .cross-section-head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 1rem;
+  }
+
+  .cross-section-head h2 {
+    margin: 0.35rem 0 0;
+  }
+
+  .connections-hero {
+    display: grid;
+    gap: 0.85rem;
+    padding: 2rem;
+    border-radius: var(--radius-lg);
+    background: var(--surface-card);
+    border: 1px solid var(--border-strong);
+  }
+
+  .connections-hero h1 {
+    margin: 0;
+  }
+
+  .connections-lead {
+    max-inline-size: 68ch;
+    margin: 0;
+  }
+
+  .connections-controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+  }
+
+  .cross-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+    gap: 1.15rem;
+  }
+
+  .cross-card {
+    display: grid;
+    border-radius: var(--radius-md);
+    overflow: clip;
+    background: var(--surface-card);
+    border: 1px solid var(--border-subtle);
+  }
+
+  .cross-pair-media {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2px;
+    background: var(--border-subtle);
+  }
+
+  .cross-thumb-wrap {
+    display: block;
+    background: var(--surface-elevated);
+  }
+
+  .cross-thumb {
+    inline-size: 100%;
+    block-size: auto;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    display: block;
+  }
+
+  .cross-card-body {
+    display: grid;
+    gap: 0.35rem;
+    padding: 1rem;
+  }
+
+  .cross-card-body h2,
+  .cross-card-body h3 {
+    font-size: 1.05rem;
+    margin: 0;
+  }
+
+  .cross-link-line {
+    font-size: 0.88rem;
+    margin: 0;
+  }
+
+  .cross-note {
+    font-size: 0.84rem;
+    line-height: 1.45;
+    margin: 0;
+  }
+
+  .faq-list {
+    display: grid;
+    gap: 0.65rem;
+  }
+
+  .faq-item {
+    border-radius: var(--radius-md);
+    background: var(--surface-card);
+    border: 1px solid var(--border-subtle);
+    padding: 0.9rem 1.1rem;
+  }
+
+  .faq-item summary {
+    font-weight: 600;
+    cursor: pointer;
+    list-style-position: outside;
+  }
+
+  .faq-item p {
+    margin: 0.6rem 0 0;
+    color: var(--text-muted);
+    line-height: 1.6;
+  }
 }
 
 @layer utilities {

@@ -50,6 +50,25 @@ export interface Tag {
   name: string;
 }
 
+export type LeaderLandmarkRelationType =
+  | 'designed-by'
+  | 'commissioned-by'
+  | 'named-after'
+  | 'tomb-of'
+  | 'associated-with';
+
+export interface LeaderLandmarkLink {
+  landmarkId: string;
+  name: string;
+  rank: number;
+  city: string;
+  country: string;
+  yearDisplay: string;
+  hasImage: boolean;
+  relationType: LeaderLandmarkRelationType;
+  note: string;
+}
+
 export interface LeaderRelation {
   relatedId: string;
   type:
@@ -94,6 +113,7 @@ export interface Leader {
   cultural_note: string | null;
   tags: string[];
   relations: LeaderRelation[];
+  landmarks?: LeaderLandmarkLink[];
 }
 
 export interface CuratedList {

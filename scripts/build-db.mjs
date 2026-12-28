@@ -221,6 +221,23 @@ for (const row of db.prepare('SELECT leader_id, related_id, relation_type FROM l
   });
 }
 
+const leaderLandmarks = readSeed('leader_landmarks');
+const landmarksByLeader = new Map();
+for (const r of leaderLandmarks) {
+  if (!landmarksByLeader.has(r.leader_id)) landmarksByLeader.set(r.leader_id, []);
+  landmarksByLeader.get(r.leader_id).push({
+    landmarkId: r.landmark_id,
+    name: r.landmark_name,
+    rank: Number(r.landmark_rank),
+    city: r.landmark_city,
+    country: r.landmark_country,
+    yearDisplay: r.landmark_year_display,
+    hasImage: r.landmark_has_image === '1' || r.landmark_has_image === 'true',
+    relationType: r.relation_type,
+    note: r.note,
+  });
+}
+
 const IMG_DIR = path.join(ROOT, 'public', 'images', 'leaders');
 const RETRO_DIR = path.join(ROOT, 'public', 'images', 'retro');
 
@@ -249,6 +266,7 @@ const exportedLeaders = db
       cultural_note,
       tags: tagsByLeader.get(l.id) ?? [],
       relations: relsByLeader.get(l.id) ?? [],
+      landmarks: landmarksByLeader.get(l.id) ?? [],
     };
   });
 
