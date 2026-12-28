@@ -1,0 +1,115 @@
+leader_id,landmark_id,landmark_name,landmark_rank,landmark_city,landmark_country,landmark_year_display,landmark_has_image,relation_type,note
+yongle-emperor,forbidden-city-palace-museum,Forbidden City (Palace Museum),3,Beijing,China,1406–1420,1,commissioned-by,Constructed between 1406 and 1420 as the Ming imperial palace under the Yongle Emperor.
+vespasian,colosseum,Colosseum,4,Rome,Italy,72–80 CE,1,commissioned-by,Construction began under Emperor Vespasian around 72 CE as the Flavian Amphitheatre.
+qin-shi-huang,great-wall-of-china-badaling-mutianyu,Great Wall of China (Badaling & Mutianyu),7,Beijing,China,7th c. BCE–17th c.,1,associated-with,Early frontier walls were first linked into a unified northern defense under Emperor Qin Shi Huang.
+qin-shi-huang,terracotta-army,Terracotta Army,8,Xi'an,China,c. 246–208 BCE,1,commissioned-by,"Thousands of life-sized clay warriors guarding the mausoleum of China’s first emperor, Qin Shi Huang."
+ustad-ahmad-lahori,taj-mahal,Taj Mahal,10,Agra,India,1632–1653,1,designed-by,Attributed to chief Mughal imperial architect Ustad Ahmad Lahori.
+shah-jahan,taj-mahal,Taj Mahal,10,Agra,India,1632–1653,1,commissioned-by,White marble mausoleum commissioned by Mughal Emperor Shah Jahan for Mumtaz Mahal.
+gustave-eiffel,eiffel-tower,Eiffel Tower,11,Paris,France,1889,1,designed-by,Wrought-iron lattice landmark engineered by Gustave Eiffel for the 1889 Paris World’s Fair.
+antoni-gaudi,sagrada-familia,Sagrada Família,14,Barcelona,Spain,1882–ongoing,1,designed-by,Soaring organic basilica designed by Catalan architect Antoni Gaudí (begun 1882).
+khufu,great-pyramid-of-giza,Great Pyramid of Giza,15,Giza,Egypt,c. 2560 BCE,1,commissioned-by,Built as the monumental tomb for Fourth Dynasty Pharaoh Khufu around 2570 BCE.
+gustave-eiffel,statue-of-liberty,Statue of Liberty,21,New York City,United States,1875–1886,1,designed-by,Gustave Eiffel engineered the Statue of Liberty’s internal wrought-iron structural skeleton.
+justinian-i,hagia-sophia,Hagia Sophia,24,Istanbul,Turkey,532–537 CE,1,commissioned-by,Rebuilt as the monumental domed cathedral of Constantinople by Emperor Justinian I in 537 CE.
+anthemius-of-tralles,hagia-sophia,Hagia Sophia,24,Istanbul,Turkey,532–537 CE,1,designed-by,Co-engineered by Greek mathematician and architect Anthemius of Tralles.
+jayavarman-vii,bayon-temple-angkor-thom,Bayon Temple (Angkor Thom),30,Siem Reap,Cambodia,late 12th c.,1,commissioned-by,State temple featuring monumental smiling stone faces built for Khmer King Jayavarman VII.
+abd-al-malik-ibn-marwan,dome-of-the-rock,Dome of the Rock,33,Jerusalem,Palestine,688–691 CE,1,commissioned-by,Completed in 691 CE under Umayyad Caliph Abd al-Malik ibn Marwan in Jerusalem.
+ramesses-ii,karnak-temple-complex,Karnak Temple Complex,34,Luxor,Egypt,c. 2000–300 BCE,1,associated-with,Expanded dramatically with the Great Hypostyle Hall during the reign of Ramesses II.
+hatshepsut,karnak-temple-complex,Karnak Temple Complex,34,Luxor,Egypt,c. 2000–300 BCE,1,associated-with,Pharaoh Hatshepsut erected twin pink-granite obelisks within the Karnak precinct.
+thutmose-iii,karnak-temple-complex,Karnak Temple Complex,34,Luxor,Egypt,c. 2000–300 BCE,1,associated-with,"Thutmose III built major pylons, obelisks, and the Festival Hall inside Karnak."
+pachacuti,machu-picchu,Machu Picchu,38,Cusco Region,Peru,c. 1450 CE,1,commissioned-by,Andean royal citadel built during the reign of Inca Emperor Pachacuti (c. 1450).
+ramesses-ii,abu-simbel-temples,Abu Simbel Temples,54,Abu Simbel,Egypt,c. 1264–1244 BCE,1,commissioned-by,Carved into solid sandstone cliffs in Nubia for Pharaoh Ramesses II around 1264 BCE.
+alexander-the-great,persepolis,Persepolis,57,Marvdasht,Iran,518–330 BCE,1,associated-with,Captured and largely burned by Alexander the Great in 330 BCE during his Persian campaign.
+darius-i,persepolis,Persepolis,57,Marvdasht,Iran,518–330 BCE,1,commissioned-by,Founded around 518 BCE by Achaemenid King Darius I as his ceremonial capital.
+xerxes-i,persepolis,Persepolis,57,Marvdasht,Iran,518–330 BCE,1,associated-with,Expanded with the monumental Gate of All Nations and Hall of a Hundred Columns by Xerxes I.
+thomas-jefferson,maison-carree,Maison Carrée,72,Nîmes,France,c. 16 BCE–2 CE,1,associated-with,Inspired Thomas Jefferson’s neoclassical design for the Virginia State Capitol.
+ashoka,sanchi-stupa-great-stupa,Sanchi Stupa (Great Stupa),73,Sanchi,India,3rd c. BCE–1st c. CE,1,commissioned-by,Hemispherical Buddhist reliquary dome originally commissioned by Mauryan Emperor Ashoka.
+alexander-the-great,pasargadae-tomb-of-cyrus-the-great,Pasargadae (Tomb of Cyrus the Great),82,Pasargadae,Iran,c. 540–530 BCE,1,associated-with,Visited and ordered restored by Alexander the Great out of respect for Cyrus.
+cyrus-the-great,pasargadae-tomb-of-cyrus-the-great,Pasargadae (Tomb of Cyrus the Great),82,Pasargadae,Iran,c. 540–530 BCE,1,tomb-of,"Limestone mausoleum resting place of Cyrus the Great, founder of the Achaemenid Empire."
+hammurabi,babylon-ishtar-gate-site,Babylon (Ishtar Gate Site),88,Hillah,Iraq,c. 600 BCE,1,associated-with,Ancient Babylon was the imperial capital from which Hammurabi issued his law code.
+nebuchadnezzar-ii,babylon-ishtar-gate-site,Babylon (Ishtar Gate Site),88,Hillah,Iraq,c. 600 BCE,1,commissioned-by,Rebuilt as the ceremonial blue-glazed gateway to Babylon under King Nebuchadnezzar II.
+trajan,timgad,Timgad,92,Batna,Algeria,100 CE,1,commissioned-by,Planned Roman colonial city in North Africa founded by Emperor Trajan around 100 CE.
+queen-victoria,victoria-terminus-chhatrapati-shivaji-maharaj-terminus,Victoria Terminus (Chhatrapati Shivaji Maharaj Terminus),109,Mumbai,India,1878–1888,1,named-after,Originally opened in 1887 as Victoria Terminus during Queen Victoria’s Golden Jubilee.
+shivaji,victoria-terminus-chhatrapati-shivaji-maharaj-terminus,Victoria Terminus (Chhatrapati Shivaji Maharaj Terminus),109,Mumbai,India,1878–1888,1,named-after,Renamed to honor Maratha Empire founder Chhatrapati Shivaji Maharaj.
+michelangelo,st-peter-s-basilica,St. Peter's Basilica,137,Vatican City,Vatican City,1506–1626,1,designed-by,Michelangelo engineered its towering dome as chief architect beginning in 1547.
+gian-lorenzo-bernini,st-peter-s-basilica,St. Peter's Basilica,137,Vatican City,Vatican City,1506–1626,1,designed-by,Bernini designed the sweeping colonnaded St. Peter’s Square and bronze Baldacchino.
+leonardo-da-vinci,louvre-museum,Louvre Museum,145,Paris,France,1190 / 1793,1,associated-with,Home to Leonardo da Vinci’s Mona Lisa and one of the world’s premier art collections.
+napoleon-bonaparte,louvre-museum,Louvre Museum,145,Paris,France,1190 / 1793,1,associated-with,Significantly expanded as an encyclopedic public museum under Napoleon.
+i-m-pei,louvre-museum,Louvre Museum,145,Paris,France,1190 / 1793,1,designed-by,Transformed with I. M. Pei’s iconic glass-and-steel entrance pyramid (1989).
+louis-xiv,palace-of-versailles,Palace of Versailles,146,Versailles,France,1661–1710,1,commissioned-by,"Transformed by the Sun King, Louis XIV, into Europe’s archetypal absolute-monarch palace."
+charles-iv-holy-roman-emperor,charles-bridge,Charles Bridge,147,Prague,Czechia,1357–1402,1,commissioned-by,Iconic Gothic stone bridge across the Vltava commissioned by Emperor Charles IV in 1357.
+gian-lorenzo-bernini,piazza-navona,Piazza Navona,162,Rome,Italy,1st c. / 1651,1,designed-by,Anchored by Bernini’s dramatic Baroque Fountain of the Four Rivers.
+michelangelo,sistine-chapel,Sistine Chapel,163,Vatican City,Vatican City,1473–1481,1,designed-by,Celebrated for Michelangelo’s frescoed ceiling (1508–1512) and The Last Judgment.
+sandro-botticelli,sistine-chapel,Sistine Chapel,163,Vatican City,Vatican City,1473–1481,1,associated-with,Early Renaissance wall frescoes inside the chapel include major panels by Sandro Botticelli.
+george-washington,george-washington-bridge,George Washington Bridge,171,New York City / Fort Lee,United States,1927–1931,1,named-after,Suspension bridge spanning the Hudson River named after U.S. President George Washington.
+le-corbusier,george-washington-bridge,George Washington Bridge,171,New York City / Fort Lee,United States,1927–1931,1,associated-with,Praised by modernist architect Le Corbusier as “the most beautiful bridge in the world.”
+francis-of-assisi,basilica-of-san-francesco,Basilica of San Francesco,179,Assisi,Italy,1228–1253,1,tomb-of,UNESCO pilgrimage basilica built to house the tomb of Saint Francis of Assisi.
+giotto,basilica-of-san-francesco,Basilica of San Francesco,179,Assisi,Italy,1228–1253,1,associated-with,"Interior features the famous fresco cycle depicting the life of Saint Francis, attributed to Giotto."
+hadrian,ponte-della-musica-ponte-sant-angelo,Ponte della Musica & Ponte Sant'Angelo,185,Rome,Italy,134 CE,1,commissioned-by,Ponte Sant’Angelo was originally built by Hadrian in 134 CE to span the Tiber to his mausoleum.
+lord-byron,piazza-san-marco-doge-s-bridge-of-sighs,Piazza San Marco Doge's Bridge of Sighs,189,Venice,Italy,1600–1602,1,associated-with,Lord Byron popularized the poetic name “Bridge of Sighs” in Childe Harold’s Pilgrimage.
+filippo-brunelleschi,florence-cathedral-duomo,Florence Cathedral (Duomo),192,Florence,Italy,1296–1436,1,designed-by,Crowned by Filippo Brunelleschi’s pioneering double-shelled masonry dome (1436).
+giotto,florence-cathedral-duomo,Florence Cathedral (Duomo),192,Florence,Italy,1296–1436,1,associated-with,Flanked by the Gothic marble campanile begun by Renaissance master Giotto.
+peter-the-great,peterhof-palace-grand-cascade,Peterhof Palace & Grand Cascade,193,Saint Petersburg,Russia,1714–1755,1,commissioned-by,Seafront palace and gilded fountain cascade founded by Tsar Peter the Great.
+antoni-gaudi,park-guell,Park Güell,194,Barcelona,Spain,1900–1914,1,designed-by,Hillside mosaic park and undulating terrace designed by Antoni Gaudí.
+maria-theresa,schonbrunn-palace,Schönbrunn Palace,196,Vienna,Austria,1696–1749,1,associated-with,Became the principal summer residence and imperial court of Habsburg ruler Maria Theresa.
+mimar-sinan,blue-mosque-sultan-ahmed-mosque,Blue Mosque (Sultan Ahmed Mosque),204,Istanbul,Turkey,1609–1616,1,associated-with,Built by Sinan’s pupil following the classical Ottoman domed mosque tradition established by Sinan.
+catherine-the-great,hermitage-museum-winter-palace,Hermitage Museum & Winter Palace,217,Saint Petersburg,Russia,1754–1762,1,associated-with,Catherine the Great amassed the core royal art collection that founded the Hermitage Museum.
+ustad-ahmad-lahori,red-fort-lal-qila,Red Fort (Lal Qila),236,Delhi,India,1638–1648,1,designed-by,Chief architect of the Red Fort palace complex alongside the Taj Mahal.
+shah-jahan,red-fort-lal-qila,Red Fort (Lal Qila),236,Delhi,India,1638–1648,1,commissioned-by,Sandstone imperial citadel commissioned by Shah Jahan as the seat of Mughal power in Delhi.
+william-the-conqueror,tower-of-london,Tower of London,238,London,United Kingdom,1078–13th c.,1,commissioned-by,Its central White Tower was founded by William the Conqueror following the 1066 Norman Conquest.
+abraham-lincoln,lincoln-memorial,Lincoln Memorial,244,"Washington, D.C.",United States,1914–1922,1,named-after,Neoclassical temple on the National Mall honoring U.S. President Abraham Lincoln.
+martin-luther-king-jr,lincoln-memorial,Lincoln Memorial,244,"Washington, D.C.",United States,1914–1922,1,associated-with,Site of Martin Luther King Jr.’s historic 1963 “I Have a Dream” speech.
+leonardo-da-vinci,uffizi-gallery,Uffizi Gallery,256,Florence,Italy,1560–1581,1,associated-with,Houses major Renaissance masterpieces including works by Leonardo da Vinci and Botticelli.
+sandro-botticelli,uffizi-gallery,Uffizi Gallery,256,Florence,Italy,1560–1581,1,associated-with,Home to Botticelli’s iconic The Birth of Venus and Primavera.
+abd-al-rahman-iii,mosque-cathedral-of-cordoba,Mosque-Cathedral of Córdoba,263,Córdoba,Spain,785–987,1,associated-with,Expanded into a magnificent centerpiece of al-Andalus under Caliph Abd al-Rahman III.
+suleiman-the-magnificent,suleymaniye-mosque,Süleymaniye Mosque,264,Istanbul,Turkey,1550–1557,1,commissioned-by,Imperial Ottoman mosque and resting place commissioned by Sultan Suleiman the Magnificent.
+mimar-sinan,suleymaniye-mosque,Süleymaniye Mosque,264,Istanbul,Turkey,1550–1557,1,designed-by,Masterwork engineered by Ottoman chief architect Mimar Sinan (completed 1557).
+tokugawa-ieyasu,nikko-toshogu-shrine,Nikko Toshogu Shrine,270,Nikkō,Japan,1617–1636,1,tomb-of,Ornate gold-leafed Shinto shrine enshrining Tokugawa Shogunate founder Tokugawa Ieyasu.
+diocletian,diocletian-s-palace,Diocletian's Palace,275,Split,Croatia,295–305 CE,1,commissioned-by,Fortified coastal retirement palace built by Roman Emperor Diocletian at Split.
+justinian-i,basilica-cistern,Basilica Cistern,280,Istanbul,Turkey,532 CE,1,designed-by,Credited in architectural/historical record: Emperor Justinian I.
+abd-al-rahman-iii,mezquita-catedral-patio-de-los-naranjos,Mezquita-Catedral Patio de los Naranjos,283,Córdoba,Spain,958,1,designed-by,Credited in architectural/historical record: Abd al-Rahman III.
+ramesses-ii,luxor-temple,Luxor Temple,286,Luxor,Egypt,c. 1400 BCE,1,designed-by,Credited in architectural/historical record: Amenhotep III & Ramesses II.
+jayavarman-vii,ta-prohm,Ta Prohm,287,Siem Reap,Cambodia,1186 CE,1,designed-by,Credited in architectural/historical record: King Jayavarman VII.
+antoni-gaudi,casa-batllo,Casa Batlló,292,Barcelona,Spain,1904–1906,1,designed-by,Whimsical skeletal-facade modernist building redesigned by Antoni Gaudí.
+andrei-rublev,sergiev-posad-trinity-lavra,Sergiev Posad Trinity Lavra,299,Sergiev Posad,Russia,1337–18th c.,1,designed-by,Credited in architectural/historical record: Andrei Rublev & Russian Masters.
+akbar,humayun-s-tomb,Humayun's Tomb,310,Delhi,India,1565–1572,1,associated-with,Built under Akbar’s reign as the garden-tomb precursor to the Taj Mahal.
+shah-jahan,lahore-fort-shahi-qila,Lahore Fort (Shahi Qila),319,Lahore,Pakistan,1566–1673,1,designed-by,Credited in architectural/historical record: Emperors Akbar & Shah Jahan.
+j-robert-oppenheimer,hiroshima-peace-memorial-genbaku-dome,Hiroshima Peace Memorial (Genbaku Dome),322,Hiroshima,Japan,1915 / 1945,1,associated-with,Historic memorial tied to the dawn of the atomic age led scientifically by Oppenheimer’s Manhattan Project.
+justinian-i,church-of-the-nativity,Church of the Nativity,323,Bethlehem,Palestine,339 / 565 CE,1,designed-by,Credited in architectural/historical record: Emperor Justinian I.
+louis-ix-of-france,sainte-chapelle,Sainte-Chapelle,332,Paris,France,1242–1248,1,commissioned-by,Gothic royal chapel in Paris commissioned by King Louis IX to house prized relics.
+hadrian,castel-sant-angelo,Castel Sant'Angelo,336,Rome,Italy,134–139 CE,1,tomb-of,Originally constructed on the Tiber as the cylindrical mausoleum of Emperor Hadrian.
+songtsen-gampo,potala-palace,Potala Palace,339,Lhasa,China,1645–1694,1,associated-with,Built atop the sacred Marpo Ri site where Tibetan King Songtsen Gampo established his 7th-century citadel.
+christopher-wren,royal-observatory-greenwich,Royal Observatory Greenwich,342,London,United Kingdom,1675–1676,1,designed-by,Credited in architectural/historical record: Christopher Wren.
+christopher-wren,old-royal-naval-college-greenwich,Old Royal Naval College Greenwich,344,London,United Kingdom,1696–1712,1,designed-by,Credited in architectural/historical record: Christopher Wren.
+hatshepsut,temple-of-hatshepsut,Temple of Hatshepsut,345,Luxor,Egypt,c. 1470–1458 BCE,1,commissioned-by,Mortuary temple at Deir el-Bahari commissioned by Pharaoh Hatshepsut.
+leonardo-da-vinci,chateau-de-chambord,Château de Chambord,349,Chambord,France,1519–1547,1,associated-with,Its iconic double-helix staircase is widely linked to designs influenced by Leonardo da Vinci.
+antoni-gaudi,sagrada-familia-casa-mila-la-pedrera,Sagrada Família & Casa Milà (La Pedrera),353,Barcelona,Spain,1906–1912,1,designed-by,Two landmark Barcelona creations designed by Catalan Modernisme master Antoni Gaudí.
+frank-lloyd-wright,solomon-r-guggenheim-museum,Solomon R. Guggenheim Museum,354,New York City,United States,1943–1959,1,designed-by,Sculptural spiraled concrete museum designed by Frank Lloyd Wright in New York.
+george-washington,independence-hall,Independence Hall,372,Philadelphia,United States,1732–1753,1,associated-with,Where George Washington presided over the 1787 U.S. Constitutional Convention.
+thomas-jefferson,independence-hall,Independence Hall,372,Philadelphia,United States,1732–1753,1,associated-with,"Where the Declaration of Independence, drafted by Thomas Jefferson, was adopted in 1776."
+oscar-niemeyer,cathedral-of-brasilia,Cathedral of Brasília,378,Brasília,Brazil,1958–1970,1,designed-by,Hyperboloid concrete-and-glass cathedral designed by Brazilian modernist Oscar Niemeyer.
+john-churchill-duke-of-marlborough,blenheim-palace,Blenheim Palace,431,Woodstock,United Kingdom,1705–1722,1,commissioned-by,"Grand country estate gifted to John Churchill, 1st Duke of Marlborough, after the Battle of Blenheim."
+yaroslav-the-wise,st-sophia-cathedral,St. Sophia Cathedral,477,Kyiv,Ukraine,1011–1037,1,designed-by,Credited in architectural/historical record: Yaroslav the Wise.
+thomas-jefferson,monticello,Monticello,504,Charlottesville,United States,1769–1809,1,designed-by,Neoclassical plantation estate personally designed by Thomas Jefferson in Virginia.
+antoni-gaudi,palau-guell,Palau Güell,539,Barcelona,Spain,1886–1890,1,designed-by,Credited in architectural/historical record: Antoni Gaudí.
+nelson-mandela,robben-island,Robben Island,544,Cape Town,South Africa,17th c.–1991,1,associated-with,Former maximum-security prison where Nelson Mandela was incarcerated for 18 years.
+oscar-niemeyer,belo-horizonte-pampulha-church-of-saint-francis,Belo Horizonte Pampulha Church of Saint Francis,590,Belo Horizonte,Brazil,1940–1943,1,designed-by,Credited in architectural/historical record: Oscar Niemeyer & Cândido Portinari.
+frank-lloyd-wright,fallingwater,Fallingwater,592,Mill Run,United States,1936–1939,1,designed-by,Iconic cantilevered house built directly over a waterfall by Frank Lloyd Wright (1939).
+ramesses-ii,siwa-karnak-valley-of-the-queens-nefertari,Siwa & Karnak & Valley of the Queens (Nefertari),597,Luxor,Egypt,c. 1255 BCE,1,designed-by,Credited in architectural/historical record: Ramesses II Artisans.
+le-corbusier,chapel-of-notre-dame-du-haut,Chapel of Notre-Dame du Haut,604,Ronchamp,France,1955,1,designed-by,Credited in architectural/historical record: Le Corbusier.
+sun-yat-sen,nanjing-sun-yat-sen-mausoleum,Nanjing Sun Yat-sen Mausoleum,637,Nanjing,China,1926–1929,1,tomb-of,Grand hillside mausoleum built in Nanjing for Republic of China founder Sun Yat-sen.
+thomas-jefferson,jefferson-memorial,Jefferson Memorial,696,"Washington, D.C.",United States,1939–1943,1,named-after,Neoclassical rotunda honoring U.S. Founding Father and architect Thomas Jefferson.
+toyotomi-hideyoshi,osaka-castle,Osaka Castle,716,Osaka,Japan,1583 / 1931,1,commissioned-by,Monumental fortress originally constructed by unifying warlord Toyotomi Hideyoshi in 1583.
+ho-chi-minh,ho-chi-minh-mausoleum-one-pillar-pagoda,Ho Chi Minh Mausoleum & One Pillar Pagoda,719,Hanoi,Vietnam,1049 / 1975,1,tomb-of,Granite mausoleum in Hanoi’s Ba Dinh Square housing the resting place of Ho Chi Minh.
+abraham-lincoln,mount-rushmore-national-memorial,Mount Rushmore National Memorial,721,Keystone,United States,1927–1941,1,named-after,One of four U.S. presidents sculpted into the Black Hills granite face.
+george-washington,mount-rushmore-national-memorial,Mount Rushmore National Memorial,721,Keystone,United States,1927–1941,1,named-after,One of four U.S. presidents sculpted into the Black Hills granite face.
+thomas-jefferson,mount-rushmore-national-memorial,Mount Rushmore National Memorial,721,Keystone,United States,1927–1941,1,named-after,One of four U.S. presidents sculpted into the Black Hills granite face.
+theodore-roosevelt,mount-rushmore-national-memorial,Mount Rushmore National Memorial,721,Keystone,United States,1927–1941,1,named-after,One of four U.S. presidents sculpted into the Black Hills granite face.
+christopher-wren,st-paul-s-cathedral,St Paul's Cathedral,783,London,United Kingdom,1675–1710,1,designed-by,Baroque domed masterpiece designed by Sir Christopher Wren after the 1666 Great Fire of London.
+napoleon-bonaparte,arc-de-triomphe,Arc de Triomphe,784,Paris,France,1806–1836,1,commissioned-by,Ordered by Napoleon Bonaparte in 1806 following his victory at Austerlitz.
+william-the-conqueror,windsor-castle,Windsor Castle,808,Windsor,United Kingdom,1070–19th c.,1,commissioned-by,Originally founded as a motte-and-bailey fortress by William the Conqueror around 1070.
+queen-victoria,buckingham-palace,Buckingham Palace,818,London,United Kingdom,1703–1850,1,associated-with,Became the official London residence of the British monarch when Queen Victoria moved in (1837).
+napoleon-bonaparte,les-invalides,Les Invalides,866,Paris,France,1671–1706,1,tomb-of,Houses the monumental red-quartzite tomb of Emperor Napoleon Bonaparte beneath its golden dome.
+louis-xiv,les-invalides,Les Invalides,866,Paris,France,1671–1706,1,commissioned-by,Founded by King Louis XIV in 1670 as a royal hospital and home for veteran soldiers.
+christopher-wren,hampton-court-palace,Hampton Court Palace,946,London,United Kingdom,1514–1694,1,designed-by,Credited in architectural/historical record: Cardinal Wolsey & Christopher Wren.
+george-washington,mount-vernon,Mount Vernon,948,Alexandria,United States,1734–1787,1,designed-by,Credited in architectural/historical record: George Washington.
+hadrian,pantheon,Panthéon,957,Paris,France,1758–1790,1,commissioned-by,Rebuilt into its iconic unreinforced concrete dome during the reign of Emperor Hadrian (c. 126 CE).

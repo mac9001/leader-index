@@ -47,11 +47,13 @@ describe('Leader Index normalized historical dataset', () => {
 
       if (l.cultural_status === 'text-only') {
         expect(l.has_image).toBe(false);
+        expect(l.has_retro_art ?? false).toBe(false);
         expect(l.cultural_note).toBeTruthy();
       }
       if (l.cultural_status === 'care') {
         expect(l.cultural_note).toBeTruthy();
         expect(l.allow_cartoon).toBe(false);
+        expect(l.has_retro_art ?? false).toBe(false);
       }
     }
   });

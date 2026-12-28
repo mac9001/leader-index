@@ -5,6 +5,8 @@ import { LeaderDetailPage } from './pages/LeaderDetailPage';
 import { GroupPage } from './pages/GroupPage';
 import { ListPage } from './pages/ListPage';
 import { LegalPage } from './pages/LegalPage';
+import { RetroArtPage } from './pages/RetroArtPage';
+import { ConnectionsPage } from './pages/ConnectionsPage';
 
 export function App() {
   return (
@@ -25,6 +27,10 @@ export function App() {
         <Route path="/lists" element={<ListPage />} />
         <Route path="/lists/:id/" element={<ListPage />} />
         <Route path="/lists/:id" element={<ListPage />} />
+        <Route path="/retro-art/" element={<RetroArtPage />} />
+        <Route path="/retro-art" element={<RetroArtPage />} />
+        <Route path="/connections/" element={<ConnectionsPage />} />
+        <Route path="/connections" element={<ConnectionsPage />} />
         <Route path="/privacy/" element={<LegalPage type="privacy" />} />
         <Route path="/privacy" element={<LegalPage type="privacy" />} />
         <Route path="/terms/" element={<LegalPage type="terms" />} />

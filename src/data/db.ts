@@ -5,6 +5,7 @@ import type {
   CuratedList,
   Era,
   Leader,
+  LeaderLandmarkRelationType,
   LeadersDataset,
   Region,
   Tag,
@@ -23,6 +24,95 @@ export const MEDIA_BASE = (import.meta.env.VITE_MEDIA_URL ?? '').replace(/\/$/, 
 
 export function getLeaderImageUrl(id: string): string {
   return `${MEDIA_BASE}/images/leaders/${id}.jpg`;
+}
+
+export const LANDMARK_SITE_URL = (
+  import.meta.env.VITE_LANDMARK_SITE_URL ?? 'https://landmark-index.mac9001.workers.dev'
+).replace(/\/$/, '');
+
+export const LANDMARK_MEDIA_BASE = (
+  import.meta.env.VITE_LANDMARK_MEDIA_URL ?? 'https://landmark.mainindex.fun'
+).replace(/\/$/, '');
+
+export function getLeaderRetroArtUrl(id: string): string {
+  return `${MEDIA_BASE}/images/retro/${id}.jpg`;
+}
+
+export function getLandmarkProfileUrl(landmarkId: string): string {
+  return `${LANDMARK_SITE_URL}/landmarks/${landmarkId}/`;
+}
+
+export function getLandmarkPhotoUrl(landmarkId: string): string {
+  return `${LANDMARK_MEDIA_BASE}/images/landmarks/${landmarkId}.jpg`;
+}
+
+export function formatLandmarkRelationLabel(type: LeaderLandmarkRelationType): string {
+  switch (type) {
+    case 'designed-by':
+      return 'Designed';
+    case 'commissioned-by':
+      return 'Commissioned';
+    case 'named-after':
+      return 'Namesake of';
+    case 'tomb-of':
+      return 'Resting place';
+    default:
+      return 'Associated with';
+  }
+}
+
+export function getLeaderStandings(leader: Leader) {
+  const byCountry = dataset.leaders.filter((l) => l.country_id === leader.country_id);
+  const byRegion = dataset.leaders.filter((l) => l.region_id === leader.region_id);
+  const byCategory = dataset.leaders.filter((l) => l.category_id === leader.category_id);
+  const byEra = dataset.leaders.filter((l) => l.era_id === leader.era_id);
+  const eraAvgLifespan =
+    byEra.length > 0
+      ? Math.round(byEra.reduce((sum, l) => sum + l.lifespan_years, 0) / byEra.length)
+      : leader.lifespan_years;
+
+  return {
+    countryRank: byCountry.findIndex((l) => l.id === leader.id) + 1,
+    countryTotal: byCountry.length,
+    regionRank: byRegion.findIndex((l) => l.id === leader.id) + 1,
+    regionTotal: byRegion.length,
+    categoryRank: byCategory.findIndex((l) => l.id === leader.id) + 1,
+    categoryTotal: byCategory.length,
+    eraRank: byEra.findIndex((l) => l.id === leader.id) + 1,
+    eraTotal: byEra.length,
+    eraAvgLifespan,
+  };
+}
+
+export function buildLeaderFaqs(leader: Leader): Array<{ q: string; a: string }> {
+  const era = erasMap.get(leader.era_id);
+  const category = categoriesMap.get(leader.category_id);
+  const faqs: Array<{ q: string; a: string }> = [
+    {
+      q: `When did ${leader.name} live?`,
+      a: `${leader.name} lived ${leader.years_display} (${formatLifespan(leader.lifespan_years)}), active primarily during ${leader.active_period}.`,
+    },
+    {
+      q: `Where was ${leader.name} born?`,
+      a: `${leader.name} was born in ${leader.birth_place} (modern-day ${leader.country_name}), associated with ${leader.polity}.`,
+    },
+    {
+      q: `What is ${leader.name} best known for?`,
+      a: `${leader.title_role}. ${leader.notable_works ? `Notable works and achievements include: ${leader.notable_works}.` : leader.summary}`,
+    },
+    {
+      q: `What historical era and field does ${leader.name} belong to?`,
+      a: `${leader.name} is classified in the ${era?.name ?? leader.era_id} era under ${category?.name ?? leader.category_id}, with an archive impact score of ${leader.influence_score.toFixed(1)} / 100.`,
+    },
+  ];
+  const links = leader.landmarks ?? [];
+  if (links.length > 0) {
+    faqs.push({
+      q: `Which world landmarks are connected to ${leader.name}?`,
+      a: `${leader.name} is linked to ${links.map((lm) => `${lm.name} (${lm.city}, ${lm.country})`).join(', ')} in Landmark Index.`,
+    });
+  }
+  return faqs;
 }
 
 export function formatYear(year: number): string {
