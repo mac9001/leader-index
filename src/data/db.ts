@@ -27,7 +27,7 @@ export function getLeaderImageUrl(id: string): string {
 }
 
 export const LANDMARK_SITE_URL = (
-  import.meta.env.VITE_LANDMARK_SITE_URL ?? 'https://landmark-index.mac9001.workers.dev'
+  import.meta.env.VITE_LANDMARK_SITE_URL ?? 'https://landmarkindex.mainindex.fun'
 ).replace(/\/$/, '');
 
 export const LANDMARK_MEDIA_BASE = (
