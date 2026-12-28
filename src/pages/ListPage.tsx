@@ -1,5 +1,6 @@
 import { Link, useParams } from 'react-router-dom';
 import { LeaderCard } from '../components/LeaderCard';
+import { WorldMap } from '../components/WorldMap';
 import { CURATED_LISTS, curatedListsMap, leadersMap } from '../data/db';
 
 export function ListPage() {
@@ -67,6 +68,8 @@ export function ListPage() {
         <h1>{list.title}</h1>
         <p className="hero-lead">{list.description}</p>
       </header>
+
+      <WorldMap leaders={leaders} height={300} />
 
       <div className="leader-grid">
         {leaders.map((leader) => (

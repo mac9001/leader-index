@@ -298,12 +298,18 @@ export function LeaderDetailPage() {
       )}
 
       <section className="section-block" aria-labelledby="origin-map-heading">
-        <h2 id="origin-map-heading">Birthplace Coordinates</h2>
+        <h2 id="origin-map-heading">Birthplace &amp; Historical Map</h2>
         <p className="muted">
-          {leader.lat.toFixed(4)}&deg;, {leader.lon.toFixed(4)}&deg; &middot; {leader.birth_place} (
-          {leader.country_name})
+          Natural Earth projection centered on {leader.birth_place} ({leader.country_name}) with
+          country borders, nearby historical figures, and regional context.
         </p>
-        <WorldMap leaders={dataset.leaders} highlightId={leader.id} height={300} />
+        <WorldMap
+          leaders={dataset.leaders}
+          highlightId={leader.id}
+          height={380}
+          defaultZoom
+          showLocalityList
+        />
       </section>
 
       <TimelineComparer

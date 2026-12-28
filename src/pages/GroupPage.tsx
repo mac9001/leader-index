@@ -54,7 +54,11 @@ export function GroupPage({ kind }: Props) {
         </p>
       </header>
 
-      <WorldMap leaders={items} height={280} />
+      <WorldMap
+        leaders={items}
+        height={320}
+        defaultZoom={kind === 'country' || kind === 'region'}
+      />
 
       <div className="leader-grid">
         {items.map((leader) => (
