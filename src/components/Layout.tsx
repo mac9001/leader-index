@@ -38,6 +38,9 @@ export function Layout({ children }: Props) {
               <li>
                 <NavLink to="/lists/">Top Lists</NavLink>
               </li>
+              <li>
+                <NavLink to="/retro-art/">Retro Art</NavLink>
+              </li>
             </ul>
           </nav>
         </div>

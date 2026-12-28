@@ -956,6 +956,140 @@
     flex-wrap: wrap;
     gap: 1.25rem;
   }
+
+  /* Retro Art Edition */
+  .retro-hero {
+    display: grid;
+    gap: 0.9rem;
+    padding: 2rem;
+    border-radius: var(--radius-lg);
+    background: linear-gradient(135deg, rgba(217, 119, 6, 0.14), rgba(15, 23, 42, 0.92) 58%), var(--surface-card);
+    border: 1px solid var(--border-strong);
+  }
+
+  .retro-hero h1 {
+    font-size: clamp(1.85rem, 3.2vw, 2.6rem);
+    margin: 0;
+  }
+
+  .retro-lead {
+    max-inline-size: 68ch;
+    color: var(--text-muted);
+    margin: 0;
+  }
+
+  .retro-controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-block-start: 0.25rem;
+  }
+
+  .retro-search {
+    flex: 1 1 260px;
+    max-inline-size: 420px;
+  }
+
+  .retro-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+    gap: 1.25rem;
+  }
+
+  .retro-card-link {
+    text-decoration: none;
+    color: inherit;
+    display: block;
+  }
+
+  .retro-card {
+    display: grid;
+    border-radius: var(--radius-md);
+    overflow: clip;
+    background: var(--surface-card);
+    border: 1px solid var(--border-subtle);
+    transition: border-color 0.2s ease, transform 0.2s ease;
+  }
+
+  .retro-card-link:hover .retro-card {
+    border-color: var(--gold);
+    transform: translateY(-2px);
+  }
+
+  .retro-card-media {
+    position: relative;
+    background: var(--surface-elevated);
+  }
+
+  .retro-img {
+    inline-size: 100%;
+    block-size: auto;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    display: block;
+  }
+
+  .retro-rank {
+    position: absolute;
+    inset-block-start: 0.65rem;
+    inset-inline-start: 0.65rem;
+    backdrop-filter: blur(6px);
+  }
+
+  .retro-card-body {
+    display: grid;
+    gap: 0.25rem;
+    padding: 0.95rem 1.05rem;
+  }
+
+  .retro-card-body h2 {
+    font-size: 1.08rem;
+    margin: 0;
+  }
+
+  .retro-card-meta {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    color: var(--gold);
+    margin: 0.2rem 0 0;
+  }
+
+  .retro-section-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+
+  .retro-section-head h2 {
+    margin: 0.35rem 0 0;
+  }
+
+  .retro-edition-card {
+    display: grid;
+    gap: 0.75rem;
+    padding: 1rem;
+    border-radius: var(--radius-lg);
+    background: var(--surface-card);
+    border: 1px solid var(--border-strong);
+  }
+
+  .retro-edition-card .retro-img {
+    border-radius: var(--radius-sm);
+  }
+
+  .retro-caption {
+    font-size: 0.88rem;
+    margin: 0;
+  }
+
+  .retro-empty {
+    padding: 2rem;
+    border-radius: var(--radius-md);
+    border: 1px dashed var(--border-subtle);
+    text-align: center;
+  }
 }
 
 @layer utilities {

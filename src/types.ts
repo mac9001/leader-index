@@ -88,6 +88,7 @@ export interface Leader {
   legacy: string;
   wikipedia_slug: string;
   has_image: boolean;
+  has_retro_art?: boolean;
   cultural_status: CulturalStatus;
   allow_cartoon: boolean;
   cultural_note: string | null;

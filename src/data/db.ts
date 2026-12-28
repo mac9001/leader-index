@@ -25,6 +25,10 @@ export function getLeaderImageUrl(id: string): string {
   return `${MEDIA_BASE}/images/leaders/${id}.jpg`;
 }
 
+export function getLeaderRetroArtUrl(id: string): string {
+  return `${MEDIA_BASE}/images/retro/${id}.jpg`;
+}
+
 export function formatYear(year: number): string {
   if (year < 0) return `${Math.abs(year)} BCE`;
   if (year < 1000) return `${year} CE`;

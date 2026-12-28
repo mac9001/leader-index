@@ -101,6 +101,11 @@ const routes = [
     description: 'Eight curated cross-era rankings of world statesmen, scientists, thinkers, writers, artists, and reformers.',
   },
   {
+    path: '/retro-art/',
+    title: 'Retro Art Edition — Leader Index',
+    description: 'Stylized steampunk and retro-futurist tribute illustrations reimagining cleared historical figures from Leader Index.',
+  },
+  {
     path: '/about/',
     title: 'About Leader Index — Sources, Cutoff Policy & Method',
     description: 'How Leader Index selects and ranks 1,000 strictly deceased historical world figures, its cultural sensitivity policy, and open-data methodology.',

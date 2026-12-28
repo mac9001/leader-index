@@ -10,6 +10,7 @@ import {
   erasMap,
   formatLifespan,
   getLeaderImageUrl,
+  getLeaderRetroArtUrl,
   leadersMap,
   regionsMap,
   tagsMap,
@@ -35,6 +36,8 @@ export function LeaderDetailPage() {
   const era = erasMap.get(leader.era_id);
   const region = regionsMap.get(leader.region_id);
   const showImage = leader.has_image && leader.cultural_status !== 'text-only';
+  const showRetroArt =
+    Boolean(leader.has_retro_art) && leader.cultural_status === 'cleared' && leader.allow_cartoon;
 
   const relatedFigures = leader.relations
     .map((r) => ({ relation: r, item: leadersMap.get(r.relatedId) }))
@@ -174,6 +177,34 @@ export function LeaderDetailPage() {
         initialIds={timelineSeed}
         title={`Contemporaries & Lifespan: ${leader.name}`}
       />
+
+      {showRetroArt && (
+        <section id="retro-art" className="section-block" aria-labelledby="retro-art-heading">
+          <div className="retro-section-head">
+            <div>
+              <span className="domain-pill">Stylized Alternate</span>
+              <h2 id="retro-art-heading">Retro Art Edition</h2>
+            </div>
+            <Link to="/retro-art/" className="btn-secondary">
+              Browse Full Retro Art Gallery &rarr;
+            </Link>
+          </div>
+          <div className="retro-edition-card">
+            <img
+              src={getLeaderRetroArtUrl(leader.id)}
+              alt={`Stylized steampunk retro-art illustration of ${leader.name}`}
+              width={1344}
+              height={756}
+              loading="lazy"
+              className="retro-img"
+            />
+            <p className="muted retro-caption">
+              Over-the-top steampunk / retro-futurist tribute illustration created separately from
+              the classical portrait archive.
+            </p>
+          </div>
+        </section>
+      )}
 
       {relatedFigures.length > 0 && (
         <section className="section-block" aria-labelledby="related-heading">

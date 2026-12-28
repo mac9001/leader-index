@@ -222,6 +222,7 @@ for (const row of db.prepare('SELECT leader_id, related_id, relation_type FROM l
 }
 
 const IMG_DIR = path.join(ROOT, 'public', 'images', 'leaders');
+const RETRO_DIR = path.join(ROOT, 'public', 'images', 'retro');
 
 const exportedLeaders = db
   .prepare(
@@ -238,9 +239,11 @@ const exportedLeaders = db
     const allow_cartoon = rev ? Boolean(rev.allow_cartoon) : true;
     const cultural_note = rev && rev.public_note ? rev.public_note : null;
     const fileExists = fs.existsSync(path.join(IMG_DIR, `${l.id}.jpg`));
+    const retroExists = fs.existsSync(path.join(RETRO_DIR, `${l.id}.jpg`));
     return {
       ...l,
       has_image: cultural_status === 'text-only' ? false : fileExists,
+      has_retro_art: cultural_status === 'cleared' && allow_cartoon ? retroExists : false,
       cultural_status,
       allow_cartoon,
       cultural_note,
