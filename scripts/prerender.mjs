@@ -44,9 +44,25 @@ await build({
 });
 
 const entryUrl = pathToFileURL(path.join(SSR_OUT, 'entry-server.js')).href;
-const { render } = await import(entryUrl);
-const { CURATED_LISTS } = await import(pathToFileURL(path.join(SSR_OUT, 'entry-server.js')).href);
+const {
+  render,
+  CURATED_LISTS,
+  LISTS_INDEX_FAQS,
+  buildLeaderFaqs,
+  buildGroupFaqs,
+  buildListFaqs,
+  leadersMap,
+} = await import(entryUrl);
 const template = fs.readFileSync(path.join(DIST, 'index.html'), 'utf8');
+
+const faqGraph = (faqs) => ({
+  '@type': 'FAQPage',
+  mainEntity: faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+});
+const crumbGraph = (items) => ({
+  '@type': 'BreadcrumbList',
+  itemListElement: items.map(([name, p], i) => ({ '@type': 'ListItem', position: i + 1, name, item: `${SITE_URL}${p}` })),
+});
 
 function escapeHtml(s) {
   return String(s)
@@ -100,6 +116,7 @@ const routes = [
     path: '/lists/',
     title: 'Curated Historical Rankings — Leader Index',
     description: 'Eight curated cross-era rankings of world statesmen, scientists, thinkers, writers, artists, and reformers.',
+    extra: { jsonLd: { '@context': 'https://schema.org', '@graph': [{ '@type': 'CollectionPage', name: 'Curated Historical Rankings', url: `${SITE_URL}/lists/` }, faqGraph(LISTS_INDEX_FAQS), crumbGraph([['Leader Index', '/'], ['Top Lists', '/lists/']])] } },
   },
   {
     path: '/retro-art/',
@@ -134,47 +151,69 @@ const routes = [
 ];
 
 for (const list of CURATED_LISTS || []) {
+  const listLeaders = list.leaderIds.map((lid) => leadersMap.get(lid)).filter(Boolean);
   routes.push({
     path: `/lists/${list.id}/`,
     title: `${list.title} — Leader Index`,
     description: list.description,
+    extra: {
+      jsonLd: {
+        '@context': 'https://schema.org',
+        '@graph': [
+          {
+            '@type': 'ItemList',
+            name: list.title,
+            itemListElement: listLeaders.map((ld, i) => ({ '@type': 'ListItem', position: i + 1, name: ld.name, url: `${SITE_URL}/leaders/${ld.id}/` })),
+          },
+          faqGraph(buildListFaqs(list, listLeaders)),
+          crumbGraph([['Leader Index', '/'], ['Top Lists', '/lists/'], [list.title, `/lists/${list.id}/`]]),
+        ],
+      },
+    },
   });
 }
 
 for (const c of data.categories) {
+  const items = data.leaders.filter((l) => l.category_id === c.id);
   routes.push({
     path: `/categories/${c.id}/`,
     title: `${c.name} — Leader Index`,
     description: c.description,
+    extra: { jsonLd: { '@context': 'https://schema.org', '@graph': [{ '@type': 'CollectionPage', name: c.name, description: c.description, url: `${SITE_URL}/categories/${c.id}/` }, faqGraph(buildGroupFaqs('category', c.id, items)), crumbGraph([['Leader Index', '/'], [c.name, `/categories/${c.id}/`]])] } },
   });
 }
 
 for (const r of data.regions) {
+  const items = data.leaders.filter((l) => l.region_id === r.id);
   routes.push({
     path: `/regions/${r.id}/`,
     title: `${r.name} Historical Figures — Leader Index`,
     description: r.description,
+    extra: { jsonLd: { '@context': 'https://schema.org', '@graph': [{ '@type': 'CollectionPage', name: `${r.name} Historical Figures`, description: r.description, url: `${SITE_URL}/regions/${r.id}/` }, faqGraph(buildGroupFaqs('region', r.id, items)), crumbGraph([['Leader Index', '/'], [r.name, `/regions/${r.id}/`]])] } },
   });
 }
 
 for (const e of data.eras) {
+  const items = data.leaders.filter((l) => l.era_id === e.id);
   routes.push({
     path: `/eras/${e.id}/`,
     title: `${e.name} Historical Figures — Leader Index`,
     description: e.description,
+    extra: { jsonLd: { '@context': 'https://schema.org', '@graph': [{ '@type': 'CollectionPage', name: `${e.name} Historical Figures`, description: e.description, url: `${SITE_URL}/eras/${e.id}/` }, faqGraph(buildGroupFaqs('era', e.id, items)), crumbGraph([['Leader Index', '/'], [e.name, `/eras/${e.id}/`]])] } },
   });
 }
 
 for (const c of data.countries) {
+  const items = data.leaders.filter((l) => l.country_id === c.id);
   routes.push({
     path: `/countries/${c.id}/`,
     title: `Historical Figures from ${c.name} — Leader Index`,
-    description: `Explore influential historical world figures associated with ${c.name}.`,
+    description: `Explore influential historical world figures associated with ${c.name}, with biographies, timelines, maps, and FAQs.`,
+    extra: { jsonLd: { '@context': 'https://schema.org', '@graph': [{ '@type': 'CollectionPage', name: `Historical Figures from ${c.name}`, description: `Historical figures associated with ${c.name}.`, url: `${SITE_URL}/countries/${c.id}/` }, faqGraph(buildGroupFaqs('country', c.id, items)), crumbGraph([['Leader Index', '/'], [c.name, `/countries/${c.id}/`]])] } },
   });
 }
 
 const categoriesMap = new Map(data.categories.map((c) => [c.id, c]));
-const erasMap = new Map(data.eras.map((e) => [e.id, e]));
 
 function formatIsoYear(year) {
   if (typeof year !== 'number' || !Number.isFinite(year) || year <= 0) return undefined;
@@ -184,53 +223,13 @@ function formatIsoYear(year) {
 for (const l of data.leaders) {
   const showImage = Boolean(l.has_image && l.cultural_status !== 'text-only');
   const cat = categoriesMap.get(l.category_id);
-  const era = erasMap.get(l.era_id);
   const landmarks = l.landmarks || [];
   const imageUrl = showImage ? `${MEDIA_URL || SITE_URL}/images/leaders/${l.id}.jpg` : undefined;
-  const faqEntities = [
-    {
-      '@type': 'Question',
-      name: `When did ${l.name} live?`,
-      acceptedAnswer: {
-        '@type': 'Answer',
-        text: `${l.name} lived ${l.years_display} (${l.lifespan_years} yrs), active primarily during ${l.active_period}.`,
-      },
-    },
-    {
-      '@type': 'Question',
-      name: `Where was ${l.name} born?`,
-      acceptedAnswer: {
-        '@type': 'Answer',
-        text: `${l.name} was born in ${l.birth_place} (modern-day ${l.country_name}), associated with ${l.polity}.`,
-      },
-    },
-    {
-      '@type': 'Question',
-      name: `What is ${l.name} best known for?`,
-      acceptedAnswer: {
-        '@type': 'Answer',
-        text: `${l.title_role}. ${l.notable_works ? `Notable works and achievements include: ${l.notable_works}.` : l.summary}`,
-      },
-    },
-    {
-      '@type': 'Question',
-      name: `What historical era and field does ${l.name} belong to?`,
-      acceptedAnswer: {
-        '@type': 'Answer',
-        text: `${l.name} is classified in the ${era?.name ?? l.era_id} era under ${cat?.name ?? l.category_id}, with an archive impact score of ${Number(l.influence_score).toFixed(1)} / 100.`,
-      },
-    },
-  ];
-  if (landmarks.length > 0) {
-    faqEntities.push({
-      '@type': 'Question',
-      name: `Which world landmarks are connected to ${l.name}?`,
-      acceptedAnswer: {
-        '@type': 'Answer',
-        text: `${l.name} is linked to ${landmarks.map((lm) => `${lm.name} (${lm.city}, ${lm.country})`).join(', ')} in Landmark Index.`,
-      },
-    });
-  }
+  const faqEntities = buildLeaderFaqs(l).map((f) => ({
+    '@type': 'Question',
+    name: f.q,
+    acceptedAnswer: { '@type': 'Answer', text: f.a },
+  }));
 
   const breadcrumbItems = [
     { '@type': 'ListItem', position: 1, name: 'Leader Index', item: `${SITE_URL}/` },

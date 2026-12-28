@@ -2,6 +2,7 @@ import { Link, useParams } from 'react-router-dom';
 import { LeaderCard } from '../components/LeaderCard';
 import { WorldMap } from '../components/WorldMap';
 import { CURATED_LISTS, curatedListsMap, leadersMap } from '../data/db';
+import { LISTS_INDEX_FAQS, buildListFaqs, buildListNarrative } from '../data/prose';
 
 export function ListPage() {
   const { id } = useParams<{ id: string }>();
@@ -18,9 +19,19 @@ export function ListPage() {
         <header className="group-header">
           <h1>Curated Historical Rankings</h1>
           <p className="hero-lead">
-            Explore eight cross-era lists drawn from the normalized top 1,000 historical figures archive.
+            Explore eight cross-era lists drawn from the normalized top 1,000 strictly deceased
+            historical figures archive.
           </p>
         </header>
+
+        <section className="section-block editorial-card">
+          <h2>Comparing enduring impact across domains and centuries</h2>
+          <p>
+            Every curated list slices the 1,000-entry Leader Index archive by theme, achievement tag,
+            or longevity—letting readers compare ancient emperors with modern constitutional architects,
+            or track how scientific discovery and literature spread across regions over three millennia.
+          </p>
+        </section>
 
         <div className="curated-grid">
           {CURATED_LISTS.map((list) => (
@@ -32,6 +43,18 @@ export function ListPage() {
             </Link>
           ))}
         </div>
+
+        <section className="section-block">
+          <h2>Frequently Asked Questions</h2>
+          <div className="faq-list">
+            {LISTS_INDEX_FAQS.map((f) => (
+              <details key={f.q} className="faq-item">
+                <summary>{f.q}</summary>
+                <p>{f.a}</p>
+              </details>
+            ))}
+          </div>
+        </section>
       </div>
     );
   }
@@ -52,6 +75,8 @@ export function ListPage() {
   const leaders = list.leaderIds
     .map((lid) => leadersMap.get(lid))
     .filter((l): l is NonNullable<typeof l> => Boolean(l));
+  const narrative = buildListNarrative(list, leaders);
+  const faqs = buildListFaqs(list, leaders);
 
   return (
     <div className="container group-flow">
@@ -71,11 +96,30 @@ export function ListPage() {
 
       <WorldMap leaders={leaders} height={300} />
 
+      <section className="section-block editorial-card">
+        <h2>{narrative.heading}</h2>
+        {narrative.paragraphs.map((p) => (
+          <p key={p.slice(0, 32)}>{p}</p>
+        ))}
+      </section>
+
       <div className="leader-grid">
         {leaders.map((leader) => (
           <LeaderCard key={leader.id} leader={leader} />
         ))}
       </div>
+
+      <section className="section-block">
+        <h2>Frequently Asked Questions</h2>
+        <div className="faq-list">
+          {faqs.map((f) => (
+            <details key={f.q} className="faq-item">
+              <summary>{f.q}</summary>
+              <p>{f.a}</p>
+            </details>
+          ))}
+        </div>
+      </section>
     </div>
   );
 }

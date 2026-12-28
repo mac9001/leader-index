@@ -10,7 +10,9 @@ import {
   formatYear,
   leadersMap,
   regionsMap,
+  CURATED_LISTS,
 } from './db';
+import { buildGroupFaqs, buildGroupNarrative, buildLeaderExtendedProse, buildListFaqs, buildListNarrative } from './prose';
 
 describe('Leader Index normalized historical dataset', () => {
   it('contains exactly 1,000 unique figures ranked 1..1000', () => {
@@ -90,5 +92,24 @@ describe('Leader Index normalized historical dataset', () => {
 
     expect(formatOverlapLabel(29)).toBe('Overlapped 29 yrs');
     expect(formatOverlapLabel(-95)).toBe('95 yrs apart');
+  });
+
+  it('builds rich editorial prose and FAQs across regions (incl. Oceania), lists, and countries', () => {
+    for (const r of dataset.regions) {
+      const items = dataset.leaders.filter((l) => l.region_id === r.id);
+      expect(buildGroupNarrative('region', r.id, items).paragraphs.length).toBe(3);
+      expect(buildGroupFaqs('region', r.id, items).length).toBe(3);
+    }
+    for (const list of CURATED_LISTS) {
+      const ls = list.leaderIds.map((id) => leadersMap.get(id)!).filter(Boolean);
+      expect(buildListNarrative(list, ls).paragraphs.length).toBeGreaterThanOrEqual(3);
+      expect(buildListFaqs(list, ls).length).toBe(3);
+    }
+    const chula = leadersMap.get('chulalongkorn')!;
+    const ext = buildLeaderExtendedProse(chula, {
+      countryRank: 1, countryTotal: 2, regionRank: 1, regionTotal: 10, categoryRank: 10, categoryTotal: 200, eraRank: 20, eraTotal: 200, eraAvgLifespan: 68,
+    }, ['Queen Victoria', 'Meiji']);
+    expect(ext.eraDomain.length).toBeGreaterThan(80);
+    expect(ext.contemporariesAndRegion.length).toBeGreaterThan(80);
   });
 });

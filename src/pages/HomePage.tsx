@@ -11,6 +11,7 @@ import {
   formatLifespan,
   getLeaderImageUrl,
 } from '../data/db';
+import { HOME_METHOD_PROSE } from '../data/prose';
 
 type GroupingMode = 'categories' | 'regions' | 'eras';
 type TierMode = 'top20' | 'top100' | 'all';
@@ -315,6 +316,13 @@ export function HomePage() {
             </button>
           </div>
         )}
+      </section>
+
+      <section className="section-block editorial-card" aria-labelledby="method-heading">
+        <h2 id="method-heading">{HOME_METHOD_PROSE.heading}</h2>
+        {HOME_METHOD_PROSE.paragraphs.map((p) => (
+          <p key={p.slice(0, 32)}>{p}</p>
+        ))}
       </section>
     </div>
   );
