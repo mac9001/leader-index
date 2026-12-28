@@ -112,6 +112,11 @@ export function buildLeaderFaqs(leader: Leader): Array<{ q: string; a: string }>
       a: `${leader.name} is linked to ${links.map((lm) => `${lm.name} (${lm.city}, ${lm.country})`).join(', ')} in Landmark Index.`,
     });
   }
+  const st = getLeaderStandings(leader);
+  faqs.push({
+    q: `How does ${leader.name} rank globally and in ${leader.country_name}?`,
+    a: `${leader.name} ranks #${leader.rank} globally out of ${dataset.counts.leaders.toLocaleString()} historical figures, #${st.countryRank} of ${st.countryTotal} associated with ${leader.country_name}, and #${st.eraRank} of ${st.eraTotal} in the ${era?.name ?? leader.era_id} era.`,
+  });
   return faqs;
 }
 

@@ -20,6 +20,7 @@ import {
   regionsMap,
   tagsMap,
 } from '../data/db';
+import { buildLeaderExtendedProse } from '../data/prose';
 
 export function LeaderDetailPage() {
   const { id } = useParams<{ id: string }>();
@@ -58,6 +59,10 @@ export function LeaderDetailPage() {
 
   const standings = getLeaderStandings(leader);
   const faqs = buildLeaderFaqs(leader);
+  const overlappingNames = overlappingPeers
+    .map((oid) => leadersMap.get(oid)?.name)
+    .filter((n): n is string => Boolean(n));
+  const extendedProse = buildLeaderExtendedProse(leader, standings, overlappingNames);
   const linkedLandmarks = leader.landmarks ?? [];
 
   const relatedIds = new Set([leader.id, ...relatedFigures.map((r) => r.item.id)]);
@@ -250,6 +255,8 @@ export function LeaderDetailPage() {
           <strong>Lasting Legacy:</strong> {leader.legacy}
           {leader.notable_works ? ` Notable works and achievements include: ${leader.notable_works}.` : ''}
         </p>
+        <p>{extendedProse.eraDomain}</p>
+        <p>{extendedProse.contemporariesAndRegion}</p>
       </section>
 
       {linkedLandmarks.length > 0 && (
