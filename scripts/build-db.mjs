@@ -238,6 +238,39 @@ for (const r of leaderLandmarks) {
   });
 }
 
+const validLeaderIds = new Set(
+  db
+    .prepare('SELECT id FROM leaders')
+    .all()
+    .map((row) => row.id)
+);
+
+const leaderEmpires = readSeed('leader_empires');
+const empiresByLeader = new Map();
+for (const r of leaderEmpires) {
+  if (!validLeaderIds.has(r.leader_id)) {
+    throw new Error(`leader_empires.csv references unknown leader_id: ${r.leader_id} (empire_id: ${r.empire_id})`);
+  }
+  const startYear = Number(r.start_year);
+  const endYear = Number(r.end_year);
+  const peakAreaMKm2 = Number(r.peak_area_m_km2);
+  if (!Number.isFinite(startYear) || !Number.isFinite(endYear) || !Number.isFinite(peakAreaMKm2)) {
+    throw new Error(
+      `leader_empires.csv has invalid numeric field for ${r.leader_id} / ${r.empire_id}: start=${r.start_year}, end=${r.end_year}, area=${r.peak_area_m_km2}`
+    );
+  }
+  if (!empiresByLeader.has(r.leader_id)) empiresByLeader.set(r.leader_id, []);
+  empiresByLeader.get(r.leader_id).push({
+    empireId: r.empire_id,
+    name: r.empire_name,
+    startYear,
+    endYear,
+    peakAreaMKm2,
+    relationType: r.relation_type,
+    note: r.note,
+  });
+}
+
 const IMG_DIR = path.join(ROOT, 'public', 'images', 'leaders');
 const RETRO_DIR = path.join(ROOT, 'public', 'images', 'retro');
 
@@ -267,6 +300,7 @@ const exportedLeaders = db
       tags: tagsByLeader.get(l.id) ?? [],
       relations: relsByLeader.get(l.id) ?? [],
       landmarks: landmarksByLeader.get(l.id) ?? [],
+      empires: empiresByLeader.get(l.id) ?? [],
     };
   });
 

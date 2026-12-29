@@ -2,6 +2,7 @@ import { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import {
   dataset,
+  EMPIRE_SITE_URL,
   formatLandmarkRelationLabel,
   getLandmarkPhotoUrl,
   getLandmarkProfileUrl,
@@ -47,6 +48,20 @@ export function ConnectionsPage() {
     [pairs]
   );
 
+  const empireStats = useMemo(() => {
+    let totalLinks = 0;
+    const leaders = new Set<string>();
+    const empires = new Set<string>();
+    for (const ld of dataset.leaders) {
+      for (const emp of ld.empires ?? []) {
+        totalLinks += 1;
+        leaders.add(ld.id);
+        empires.add(emp.empireId);
+      }
+    }
+    return { totalLinks, uniqueLeaders: leaders.size, uniqueEmpires: empires.size };
+  }, []);
+
   return (
     <div className="container detail-flow">
       <nav className="breadcrumb" aria-label="Breadcrumb">
@@ -89,6 +104,32 @@ export function ConnectionsPage() {
           </select>
         </div>
       </section>
+
+      {empireStats.totalLinks > 0 && (
+        <section className="editorial-card" aria-labelledby="empire-crossindex-heading">
+          <div className="cross-section-head">
+            <div>
+              <span className="domain-pill">Cross-Index &middot; Empire Index</span>
+              <h2 id="empire-crossindex-heading">Historical Leaders &amp; World Empires</h2>
+            </div>
+            <a
+              href={`${EMPIRE_SITE_URL}/connections/`}
+              target="_blank"
+              rel="noreferrer"
+              className="btn-secondary"
+            >
+              Explore Empire Index Connections ↗
+            </a>
+          </div>
+          <p className="muted">
+            Beyond monuments, <strong>{empireStats.totalLinks}</strong> verified reverse links
+            connect <strong>{empireStats.uniqueLeaders}</strong> figures in Leader Index to{' '}
+            <strong>{empireStats.uniqueEmpires}</strong> historical polities in Empire Index. Open
+            any linked leader profile to inspect their empire roles, eras, and peak territorial
+            extent.
+          </p>
+        </section>
+      )}
 
       <div className="cross-grid">
         {filtered.map(({ leader, link }) => {

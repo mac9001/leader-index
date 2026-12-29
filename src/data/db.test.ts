@@ -112,4 +112,12 @@ describe('Leader Index normalized historical dataset', () => {
     expect(ext.eraDomain.length).toBeGreaterThan(80);
     expect(ext.contemporariesAndRegion.length).toBeGreaterThan(80);
   });
+
+  it('includes validated reverse links to Empire Index (245 links including augustus -> roman-empire)', () => {
+    const allLinks = dataset.leaders.flatMap((l) => l.empires ?? []);
+    expect(allLinks).toHaveLength(245);
+
+    const augustus = leadersMap.get('augustus');
+    expect(augustus?.empires?.some((e) => e.empireId === 'roman-empire')).toBe(true);
+  });
 });
