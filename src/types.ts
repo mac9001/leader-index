@@ -69,6 +69,24 @@ export interface LeaderLandmarkLink {
   note: string;
 }
 
+export type LeaderEmpireRelationType =
+  | 'founder'
+  | 'peak-ruler'
+  | 'reformer'
+  | 'general'
+  | 'philosopher-scholar'
+  | 'final-ruler';
+
+export interface LeaderEmpireLink {
+  empireId: string;
+  name: string;
+  startYear: number;
+  endYear: number;
+  peakAreaMKm2: number;
+  relationType: LeaderEmpireRelationType;
+  note: string;
+}
+
 export interface LeaderRelation {
   relatedId: string;
   type:
@@ -114,6 +132,7 @@ export interface Leader {
   tags: string[];
   relations: LeaderRelation[];
   landmarks?: LeaderLandmarkLink[];
+  empires?: LeaderEmpireLink[];
 }
 
 export interface CuratedList {

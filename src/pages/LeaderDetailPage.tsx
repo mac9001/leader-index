@@ -9,8 +9,11 @@ import {
   computeLifespanOverlap,
   dataset,
   erasMap,
+  formatEmpireRelationLabel,
   formatLandmarkRelationLabel,
   formatLifespan,
+  formatYear,
+  getEmpireProfileUrl,
   getLandmarkPhotoUrl,
   getLandmarkProfileUrl,
   getLeaderImageUrl,
@@ -64,6 +67,7 @@ export function LeaderDetailPage() {
     .filter((n): n is string => Boolean(n));
   const extendedProse = buildLeaderExtendedProse(leader, standings, overlappingNames);
   const linkedLandmarks = leader.landmarks ?? [];
+  const linkedEmpires = leader.empires ?? [];
 
   const relatedIds = new Set([leader.id, ...relatedFigures.map((r) => r.item.id)]);
   const countryPeers = dataset.leaders
@@ -295,6 +299,39 @@ export function LeaderDetailPage() {
                   <p className="cross-link-line">
                     #{link.rank} in Landmark Index &middot; {link.city}, {link.country} &middot;{' '}
                     {link.yearDisplay}
+                  </p>
+                  <p className="muted cross-note">{link.note}</p>
+                </div>
+              </article>
+            ))}
+          </div>
+        </section>
+      )}
+
+      {linkedEmpires.length > 0 && (
+        <section className="section-block" aria-labelledby="connected-empires-heading">
+          <div className="cross-section-head">
+            <div>
+              <span className="domain-pill">Cross-Index &middot; Empire Index</span>
+              <h2 id="connected-empires-heading">Empires &amp; Polities Connected to {leader.name}</h2>
+            </div>
+            <Link to="/connections/" className="btn-secondary">
+              View All Connections &rarr;
+            </Link>
+          </div>
+          <div className="cross-grid">
+            {linkedEmpires.map((link) => (
+              <article key={link.empireId} className="cross-card">
+                <div className="cross-card-body">
+                  <span className="domain-pill">{formatEmpireRelationLabel(link.relationType)}</span>
+                  <h3>
+                    <a href={getEmpireProfileUrl(link.empireId)} target="_blank" rel="noreferrer">
+                      {link.name} ↗
+                    </a>
+                  </h3>
+                  <p className="cross-link-line">
+                    {formatYear(link.startYear)} &ndash; {formatYear(link.endYear)} &middot; Peak{' '}
+                    {link.peakAreaMKm2}M km&sup2;
                   </p>
                   <p className="muted cross-note">{link.note}</p>
                 </div>

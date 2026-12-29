@@ -5,6 +5,7 @@ import type {
   CuratedList,
   Era,
   Leader,
+  LeaderEmpireRelationType,
   LeaderLandmarkRelationType,
   LeadersDataset,
   Region,
@@ -58,6 +59,31 @@ export function formatLandmarkRelationLabel(type: LeaderLandmarkRelationType): s
       return 'Resting place';
     default:
       return 'Associated with';
+  }
+}
+
+export const EMPIRE_SITE_URL = (
+  import.meta.env.VITE_EMPIRE_SITE_URL ?? 'https://empireindex.mainindex.fun'
+).replace(/\/$/, '');
+
+export function getEmpireProfileUrl(empireId: string): string {
+  return `${EMPIRE_SITE_URL}/empires/${empireId}/`;
+}
+
+export function formatEmpireRelationLabel(rel: LeaderEmpireRelationType): string {
+  switch (rel) {
+    case 'founder':
+      return 'Founder';
+    case 'peak-ruler':
+      return 'Peak-Era Ruler';
+    case 'reformer':
+      return 'Reformer';
+    case 'general':
+      return 'Military Commander';
+    case 'philosopher-scholar':
+      return 'Scholar & Thinker';
+    case 'final-ruler':
+      return 'Final Ruler';
   }
 }
 
